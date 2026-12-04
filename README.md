@@ -45,6 +45,15 @@ ou de couper la vérification automatique.
 Vous avez la 0.2.0 ou une version plus ancienne : elle ne sait pas se mettre à jour seule.
 Installez une fois la dernière version à sa place ; vos réglages sont gardés.
 
+### Versions bêta
+
+Les versions bêta (marquées "Pre-release" sur GitHub, "Bêta" sur la page des versions)
+apportent les nouveautés plus tôt, avant qu'elles soient éprouvées. Vigie ne les propose que
+si "Recevoir les versions bêta" est activé dans Réglages, Général. Le bouton Télécharger du
+site sert toujours la dernière version stable. Une version stable a un numéro qui finit par
+`.0` (1.1.0), une bêta jamais (1.1.1) ; 0.3.1 et 1.0.1, publiées avant cette règle, sont des
+versions stables.
+
 ## Retours
 
 Les retours passent par les issues de ce dépôt :

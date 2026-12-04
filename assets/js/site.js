@@ -34,12 +34,15 @@
     return true;
   })();
 
-  // ===== Download button: always the latest DMG ===========================
+  // ===== Download button: always the latest STABLE DMG ====================
   // The DMG name changes with every version (Vigie-<version>.dmg, release
   // tagged v<version>), so it is read from the GitHub API. If the API fails
   // (offline, rate limit of 60 requests per hour and per address), the links
   // keep their fallback: the latest release page on GitHub. No version is
   // ever written in the page.
+  // Beta versions are GitHub pre-releases: releases/latest never returns one
+  // (checked on 4 Dec 2026: a repository with only pre-releases answers 404),
+  // so these buttons always serve the latest stable version.
   var API = "https://api.github.com/repos/" + REPO + "/releases/latest";
   var CACHE_KEY = "vigie-latest-v1";
   var CACHE_MS = 10 * 60 * 1000;
@@ -128,7 +131,7 @@
 
   // ===== Every release (versions page and feedback form) =================
   var RELEASES = "https://api.github.com/repos/" + REPO + "/releases?per_page=100";
-  var RELEASES_KEY = "vigie-releases-v1";
+  var RELEASES_KEY = "vigie-releases-v2"; // v2: entries carry "beta"
 
   function parseVersion(tag) {
     var m = /^v?(\d+(?:\.\d+)*)(?:-(\d+))?$/.exec(tag || "");
@@ -148,13 +151,15 @@
 
   function shapeReleases(json) {
     if (!Array.isArray(json)) throw new Error("GitHub API: unexpected list");
-    return json.filter(function (r) { return !r.draft && !r.prerelease; }).map(function (r) {
+    // A GitHub pre-release is a beta version: kept, and marked as such.
+    return json.filter(function (r) { return !r.draft; }).map(function (r) {
       var v = parseVersion(r.tag_name);
       if (!v) return null;
       var asset = (r.assets || []).filter(function (a) { return DMG.test(a.name) && TRUSTED.test(a.browser_download_url) && typeof a.size === "number"; })[0];
       return {
         version: v.version,
         build: v.build,
+        beta: !!r.prerelease,
         tag: r.tag_name,
         date: r.published_at,
         body: typeof r.body === "string" ? r.body : "",
@@ -165,6 +170,7 @@
 
   function validRelease(r) {
     return !!r && typeof r.version === "string" && typeof r.body === "string" && typeof r.tag === "string" &&
+      typeof r.beta === "boolean" &&
       (r.dmg === null || (TRUSTED.test(r.dmg.url) && typeof r.dmg.size === "number" && isFinite(r.dmg.size)));
   }
 
@@ -452,9 +458,10 @@
     loadReleases().then(function (list) {
       if (!list.length) throw new Error("no release");
       select.textContent = "";
-      var latest = list.filter(function (r) { return r.dmg; })[0] || list[0];
+      // Selected by default: the latest stable version (betas stay listed).
+      var latest = list.filter(function (r) { return r.dmg && !r.beta; })[0] || list[0];
       list.forEach(function (r) {
-        var value = r.version + (r.build ? " (" + r.build + ")" : "");
+        var value = r.version + (r.beta ? " bêta" : "") + (r.build ? " (" + r.build + ")" : "");
         select.appendChild(option(value, value + (r === latest ? " - dernière version" : "")));
       });
       select.appendChild(option(UNKNOWN_VIGIE));

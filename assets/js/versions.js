@@ -102,13 +102,16 @@
       status.textContent = "Aucune version publiée.";
       return;
     }
-    var latest = list.filter(function (r) { return r.dmg; })[0];
+    // "Dernière version" = the latest STABLE one, the one the download buttons
+    // serve. A beta (GitHub pre-release) gets a "Bêta" badge.
+    var latest = list.filter(function (r) { return r.dmg && !r.beta; })[0];
     list.forEach(function (r) {
       var art = el("article", "release");
       art.id = "v" + r.version;
       var head = el("header", "release-head");
       head.appendChild(el("h2", null, "Vigie " + r.version));
       if (r === latest) head.appendChild(el("span", "release-tag", "Dernière version"));
+      else if (r.beta) head.appendChild(el("span", "release-tag is-beta", "Bêta"));
       else if (!r.dmg) head.appendChild(el("span", "release-tag is-old", "Historique"));
       var meta = frenchDate(r.date);
       if (r.build) meta = (meta ? meta + " - " : "") + "build " + r.build;
@@ -131,7 +134,7 @@
         path.setAttribute("d", "M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14");
         icon.appendChild(path);
         a.appendChild(icon);
-        a.appendChild(document.createTextNode("Télécharger la " + r.version));
+        a.appendChild(document.createTextNode("Télécharger la " + (r.beta ? "bêta " : "") + r.version));
         foot.appendChild(a);
         foot.appendChild(el("span", "release-size", r.dmg.name + " - " + P.megabytes(r.dmg.size) + " Mo"));
         art.appendChild(foot);
