@@ -3,6 +3,35 @@
     <channel>
         <title>Vigie</title>
         <item>
+            <title>1.1.1</title>
+            <pubDate>Fri, 04 Dec 2026 12:07:09 +0100</pubDate>
+            <sparkle:channel>beta</sparkle:channel>
+            <sparkle:version>8</sparkle:version>
+            <sparkle:shortVersionString>1.1.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Vigie 1.1.1</title>
+<style>body{font:13px -apple-system,sans-serif;margin:12px 16px;line-height:1.45}h2{font-size:14px;margin:14px 0 6px}ul{padding-left:18px;margin:0}li{margin:4px 0}</style>
+</head><body>
+<p>Première bêta de Vigie : sessions Claude, sélection rapide, corrections d&#x27;affichage et canal bêta.</p>
+<h2>Nouveautés</h2>
+<ul>
+<li><strong>Versions bêta</strong> : Réglages &gt; Général &gt; &quot;Recevoir les versions bêta&quot;. Les bêtas arrivent avant les versions stables, pour essayer les nouveautés ; elles peuvent contenir des défauts.</li>
+<li><strong>Session Claude</strong> (Réglages &gt; Claude) : une session par question, garder la session ouverte quelques minutes (c&#x27;est le nouveau réglage par défaut : 5 minutes), ou jusqu&#x27;à ce que tu la fermes. Les questions suivantes sur la même sélection répondent plus vite. Mêmes protections en lecture seule qu&#x27;avant.</li>
+<li><strong>Sélection par plage</strong> : Maj + clic coche (Libérer de l&#x27;espace, Serveurs) ou sélectionne (À archiver, Ce qui tourne) toutes les lignes entre deux clics. Un élément non cochable n&#x27;est jamais coché.</li>
+<li><strong>&quot;Demander à Claude&quot;</strong> dans chaque bandeau de sélection en bas de page.</li>
+</ul>
+<h2>Corrections</h2>
+<ul>
+<li><strong>Vue d&#x27;ensemble</strong> : chiffres cohérents (&quot;Prêt sans risque&quot; et &quot;Coché dans Libérer de l&#x27;espace&quot;), bouton qui dit ce qu&#x27;il fait, et chaque élément dit pourquoi il est listé.</li>
+<li><strong>Panneau Claude</strong> : la fenêtre s&#x27;agrandit à son ouverture (la barre latérale se replie si l&#x27;écran est trop petit) ; la sélection s&#x27;affiche en &quot;N éléments sélectionnés&quot;, dépliable ; une réponse ne déborde plus.</li>
+<li><strong>Réglages</strong> : chaque onglet prend la hauteur de son contenu.</li>
+</ul>
+</body></html>
+]]></description>
+            <enclosure url="https://github.com/FELTRINCyril/Vigie-releases/releases/download/v1.1.1/Vigie-1.1.1.dmg" length="9106749" type="application/octet-stream" sparkle:edSignature="6JJabvMgVaVRQY3YHMJVmtXJWs4d8SMJroWo5dvoiOqgUKAZ/p0idi3eW7Gg5q3hF2JvNqNA63xYzHljIRKACw=="/>
+        </item>
+        <item>
             <title>1.0.1</title>
             <pubDate>Fri, 04 Dec 2026 10:50:49 +0100</pubDate>
             <sparkle:version>7</sparkle:version>
