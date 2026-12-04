@@ -3,6 +3,31 @@
     <channel>
         <title>Vigie</title>
         <item>
+            <title>1.0.1</title>
+            <pubDate>Fri, 04 Dec 2026 10:50:49 +0100</pubDate>
+            <sparkle:version>7</sparkle:version>
+            <sparkle:shortVersionString>1.0.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Vigie 1.0.1</title>
+<style>body{font:13px -apple-system,sans-serif;margin:12px 16px;line-height:1.45}h2{font-size:14px;margin:14px 0 6px}ul{padding-left:18px;margin:0}li{margin:4px 0}</style>
+</head><body>
+<p>Corrections du panneau Claude, après tes premiers essais de la 1.0.</p>
+<h2>Corrections</h2>
+<ul>
+<li><strong>Claude reçoit enfin ta sélection</strong> : dans Libérer de l&#x27;espace, les éléments cochés sont envoyés à Claude quand aucune ligne n&#x27;est surlignée. Avant, il recevait &quot;le disque entier&quot; et ne pouvait rien vérifier.</li>
+<li><strong>Changer de sujet</strong> : si tu changes de sélection pendant une conversation, le panneau propose &quot;Parler de la sélection de la page&quot;.</li>
+<li><strong>Contre-vérifier ces éléments</strong> : un bouton dans le panneau lance la vraie vérification sur les éléments sélectionnés. Ses verdicts débloquent ou bloquent les cases.</li>
+<li><strong>Affichage</strong> :</li>
+</ul>
+<p>  - le panneau ne déborde plus : les longues questions et suggestions passent à la ligne, et la barre verticale qui traversait le texte a disparu ;</p>
+<p>  - avec le panneau ouvert, la fenêtre garde une largeur lisible au lieu d&#x27;écraser la page ;</p>
+<p>  - le bandeau de vérification ne s&#x27;affiche plus à un mot par ligne.</p>
+</body></html>
+]]></description>
+            <enclosure url="https://github.com/FELTRINCyril/Vigie-releases/releases/download/v1.0.1/Vigie-1.0.1.dmg" length="8833369" type="application/octet-stream" sparkle:edSignature="Td2V5qNxFl1JlHUMEjBqUqJuIWwSMEvUyo2jLPgGYf0Axm/51vjatvgpAFzlDkmWnOFPfjQ9/AuKBy42ZDqYCA=="/>
+        </item>
+        <item>
             <title>1.0.0</title>
             <pubDate>Fri, 04 Dec 2026 08:52:28 +0100</pubDate>
             <sparkle:version>6</sparkle:version>
