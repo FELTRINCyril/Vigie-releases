@@ -3,6 +3,44 @@
     <channel>
         <title>Vigie</title>
         <item>
+            <title>1.0.0</title>
+            <pubDate>Fri, 04 Dec 2026 08:52:28 +0100</pubDate>
+            <sparkle:version>6</sparkle:version>
+            <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Vigie 1.0</title>
+<style>body{font:13px -apple-system,sans-serif;margin:12px 16px;line-height:1.45}h2{font-size:14px;margin:14px 0 6px}ul{padding-left:18px;margin:0}li{margin:4px 0}</style>
+</head><body>
+<p>Vigie 1.0 : nouvelle interface, et Claude intégré pour vérifier et expliquer.</p>
+<h2>Claude intégré</h2>
+<ul>
+<li><strong>Vérifier l&#x27;analyse</strong> : Claude contre-vérifie chaque élément proposé, sur ton Mac, en lecture seule, et rend un verdict (Confirmé, À vérifier, Ne pas toucher) avec ses preuves. Un élément n&#x27;est cochable que si Vigie et Claude sont d&#x27;accord.</li>
+<li><strong>Demander à Claude</strong> sur une sélection, depuis n&#x27;importe quelle page (Cmd-J ou clic droit) : ce que c&#x27;est, à quoi ça sert, les risques si tu l&#x27;arrêtes ou le supprimes, comment revenir en arrière.</li>
+<li>Claude ne supprime et n&#x27;arrête jamais rien : c&#x27;est toujours Vigie qui agit, après ta confirmation. Il ne voit ni le contenu de tes fichiers, ni les dossiers que tu lui caches.</li>
+<li>Nécessite Claude Code installé et connecté à ton compte Claude. Sans Claude, Vigie fonctionne comme avant.</li>
+</ul>
+<h2>Nouvelle interface</h2>
+<ul>
+<li>Toutes les pages refaites, en mode clair et sombre : Vue d&#x27;ensemble, Libérer de l&#x27;espace, Explorer le disque (avec recherche), À archiver, Ce qui tourne, Serveurs et Docker.</li>
+<li>Rapport de vérification, résultat détaillé après un nettoyage, historique des nettoyages et des échanges avec Claude.</li>
+<li>Réglages en 5 onglets, dont Claude ; premier lancement guidé.</li>
+</ul>
+<h2>Changement à connaître</h2>
+<ul>
+<li>Une fois que tu as accepté d&#x27;utiliser Claude, et tant que &quot;Vérifier avec Claude avant chaque nettoyage&quot; est actif (Réglages &gt; Claude), les éléments attendent son verdict avant de partir. &quot;Passer la vérification&quot; lève cette attente pour un nettoyage ; un verdict &quot;À vérifier&quot; ou &quot;Ne pas toucher&quot; bloque toujours.</li>
+</ul>
+<h2>Corrections</h2>
+<ul>
+<li>Une règle personnelle ne peut plus être &quot;sans risque&quot; (orange ou rouge seulement).</li>
+<li>Un dossier vide des Téléchargements n&#x27;est plus annoncé comme vieux.</li>
+<li>pip3.12 et npx sont reconnus comme outils en cours ; une image Docker lancée par son identifiant compte comme utilisée.</li>
+</ul>
+</body></html>
+]]></description>
+            <enclosure url="https://github.com/FELTRINCyril/Vigie-releases/releases/download/v1.0.0/Vigie-1.0.0.dmg" length="8810058" type="application/octet-stream" sparkle:edSignature="TRawkyDRckvjQABSBu2CjB46lazgWwQgFKUlJzFecsuUHG4/9N+GLFI5/Vdo/8jpQRXkkxxMWgyO42w4yEAZBA=="/>
+        </item>
+        <item>
             <title>0.3.1</title>
             <pubDate>Thu, 26 Nov 2026 14:48:50 +0100</pubDate>
             <sparkle:version>5</sparkle:version>
